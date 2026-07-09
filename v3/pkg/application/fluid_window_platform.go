@@ -57,6 +57,7 @@ var gpuPlatformOptions = map[string]string{
 	"Windows.ExStyle":                           "",
 	"Windows.GeneralAutofillEnabled":            "it is a WebView2 setting",
 	"Windows.PasswordAutosaveEnabled":           "it is a WebView2 setting",
+	"Windows.KeepRunningWhenHidden":             "it is a WebView2 setting",
 
 	"Linux.Icon":                    "Wails does not read it on any Linux window: set the icon on the application",
 	"Linux.WindowIsTranslucent":     "Wails does not read it on any Linux window: use BackgroundType",
