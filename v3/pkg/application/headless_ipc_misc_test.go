@@ -176,7 +176,8 @@ func TestHeadlessIPCApplicationDispatch(t *testing.T) {
 		}
 	})
 	h.app.wailsEventListeners = nil
-	w := h.window(WebviewWindowOptions{Name: "main"})
+	// Drops are delivered only while file drop is enabled.
+	w := h.window(WebviewWindowOptions{Name: "main", EnableFileDrop: true})
 	app := h.app
 	step := func(name string, fn func()) {
 		log = append(log, "# "+name)

@@ -180,7 +180,8 @@ func TestHeadlessWindowMessageRouting(t *testing.T) {
 
 func TestHeadlessWindowFilesDropped(t *testing.T) {
 	h := newWinHarness(t)
-	w := h.window(WebviewWindowOptions{Name: "w"})
+	// Drops are delivered only while file drop is enabled.
+	w := h.window(WebviewWindowOptions{Name: "w", EnableFileDrop: true})
 
 	type drop struct {
 		Listener string             `json:"listener"`
