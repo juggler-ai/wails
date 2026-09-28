@@ -236,6 +236,8 @@ func TestHeadlessWindowOperationMatrix(t *testing.T) {
 	base := WebviewWindowOptions{
 		Name: "w", Title: "T", Width: 400, Height: 300,
 		MinWidth: 100, MinHeight: 50, MaxWidth: 1000, MaxHeight: 800,
+		// InitiateFrontendDropProcessing hands paths to the page only while file drop is enabled.
+		EnableFileDrop: true,
 	}
 
 	for _, state := range states {

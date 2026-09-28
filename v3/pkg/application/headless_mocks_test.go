@@ -397,6 +397,8 @@ func (m *MockWindow) isIgnoreMouseEvents() bool {
 	return s.IgnoreMouseEvents
 }
 
+func (m *MockWindow) setEnableFileDrop(enabled bool) { m.do("setEnableFileDrop", nil, enabled) }
+
 func (m *MockWindow) setIgnoreMouseEvents(ignore bool) {
 	m.do("setIgnoreMouseEvents", func(s *MockWindowState) { s.IgnoreMouseEvents = ignore }, ignore)
 }
