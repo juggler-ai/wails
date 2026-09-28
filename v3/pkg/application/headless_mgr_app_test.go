@@ -172,7 +172,8 @@ func TestHeadlessMgrEventPayload(t *testing.T) {
 func TestHeadlessMgrAppInternals(t *testing.T) {
 	h := newHarness(t)
 	reports := mgrCaptureReports(h)
-	w := h.window(WebviewWindowOptions{Name: "main"})
+	// Drops are delivered only while file drop is enabled.
+	w := h.window(WebviewWindowOptions{Name: "main", EnableFileDrop: true})
 
 	h.app.SetIcon([]byte{1})
 	h.app.Hide()
@@ -358,7 +359,8 @@ func TestHeadlessMgrRunChild(t *testing.T) {
 	})
 	menu := app.NewMenu()
 	app.Menu.Set(menu)
-	w := app.Window.NewWithOptions(WebviewWindowOptions{Name: "main"})
+	// Drops are delivered only while file drop is enabled.
+	w := app.Window.NewWithOptions(WebviewWindowOptions{Name: "main", EnableFileDrop: true})
 	tray := app.SystemTray.New()
 	if err := app.GlobalShortcut.Register("Shift+g", func() {}); err != nil {
 		t.Fatal(err)
