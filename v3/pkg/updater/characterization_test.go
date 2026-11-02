@@ -182,7 +182,10 @@ func TestProcessProbes(t *testing.T) {
 }
 
 func TestHelperLogFallsBackToStderr(t *testing.T) {
-	log := openHelperLog(filepath.Join(t.TempDir(), "absent", "log"))
+	// A directory cannot be created inside a regular file.
+	file := filepath.Join(t.TempDir(), "file")
+	require.NoError(t, os.WriteFile(file, nil, 0o600))
+	log := openHelperLog(filepath.Join(file, "log"))
 	assert.Equal(t, os.Stderr, log.w)
 	log.Close()
 }
