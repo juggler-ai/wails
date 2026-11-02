@@ -161,7 +161,9 @@ func TestCopyHelpers(t *testing.T) {
 	launched := &launchRecorder{}
 	require.NoError(t, restoreFromBackup(copied, broken, launched))
 	assert.DirExists(t, broken)
-	assert.ErrorContains(t, restoreFromBackup(filepath.Join(dir, "absent"), broken, launched), "restore: ")
+	// Without a backup the target is left in place: it may be all there is.
+	assert.ErrorContains(t, restoreFromBackup(filepath.Join(dir, "absent"), broken, launched), "backup unavailable: ")
+	assert.DirExists(t, broken)
 }
 
 type launchRecorder struct{ paths []string }
