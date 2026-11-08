@@ -39,6 +39,15 @@ describe("dragging", () => {
         expect(t.messages).toEqual(["wails:drag"]);
     });
 
+    it("does not start when the pointer enters with the button already held", async () => {
+        // The press belongs to another gesture, such as resizing an
+        // overlapping window: this window only sees the pointer pass over it.
+        const t = await load();
+        t.move();
+        t.move();
+        expect(t.messages).toEqual([]);
+    });
+
     it("swallows clicks and extra buttons while dragging, until release", async () => {
         const t = await load();
         t.down();
