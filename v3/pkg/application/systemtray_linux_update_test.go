@@ -12,7 +12,6 @@ import (
 	"time"
 
 	"github.com/godbus/dbus/v5"
-	"github.com/godbus/dbus/v5/prop"
 )
 
 type systrayUpdateTestApp struct{ platformApp }
@@ -104,7 +103,7 @@ func TestLinuxSystemTrayItemIsMenuFollowsMenuAndHandler(t *testing.T) {
 
 	impl := &linuxSystemTray{parent: tray, conn: conn, quitChan: make(chan struct{})}
 	tray.impl = impl
-	if impl.props, err = prop.Export(conn, itemPath, impl.createPropSpec()); err != nil {
+	if impl.props, err = exportProperties(conn, itemPath, impl.createPropSpec()); err != nil {
 		t.Fatal(err)
 	}
 	check := func(after string, want bool) {

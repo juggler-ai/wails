@@ -282,6 +282,7 @@ type mgrBadService struct{ mgrService }
 type mgrAfterService struct{ mgrService }
 
 func TestHeadlessMgrRunBindFailure(t *testing.T) {
+	skipWithoutMethodBindings(t)
 	t.Setenv("FRONTEND_DEVSERVER_URL", "")
 	h := newHarness(t)
 	h.app.running, h.app.impl = false, nil
