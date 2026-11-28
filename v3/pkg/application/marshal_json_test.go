@@ -35,6 +35,7 @@ func (s *panickingJSONService) FailsWithCallError() callErrorJSON { s.calls++; r
 // default panic handler is fatal, so reaching it would end the test process.
 func setupMarshalTest(t *testing.T, level slog.Level) (*HTTPTransport, *panickingJSONService, *[]*PanicDetails) {
 	t.Helper()
+	skipWithoutMethodBindings(t)
 	previous := globalApplication
 	t.Cleanup(func() { globalApplication = previous })
 
