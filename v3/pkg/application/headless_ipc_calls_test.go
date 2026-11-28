@@ -73,6 +73,7 @@ func ipcCallArgs(id, method string, args ...string) string {
 }
 
 func TestHeadlessIPCBoundCalls(t *testing.T) {
+	skipWithoutMethodBindings(t)
 	var panics []string
 	c, _ := newIPC(t, func(o *Options) {
 		o.PanicHandler = func(d *PanicDetails) { panics = append(panics, d.Error.Error()) }
@@ -132,6 +133,7 @@ func TestHeadlessIPCBoundCalls(t *testing.T) {
 
 // Without a panic handler a panicking bound method is logged, not fatal.
 func TestHeadlessIPCBoundCallPanicIsLogged(t *testing.T) {
+	skipWithoutMethodBindings(t)
 	var logged []string
 	c, _ := newIPC(t, func(o *Options) { o.ErrorHandler = func(err error) { logged = append(logged, err.Error()) } })
 	ipcAddService(t, c.h, ServiceOptions{})
@@ -144,6 +146,7 @@ func TestHeadlessIPCBoundCallPanicIsLogged(t *testing.T) {
 }
 
 func TestHeadlessIPCErrorMarshalers(t *testing.T) {
+	skipWithoutMethodBindings(t)
 	c, _ := newIPC(t, func(o *Options) {
 		o.MarshalError = func(err error) []byte { return []byte(`"application"`) }
 	})
@@ -182,6 +185,7 @@ func ipcWait[T any](t *testing.T, ch <-chan T) T {
 }
 
 func TestHeadlessIPCCancellation(t *testing.T) {
+	skipWithoutMethodBindings(t)
 	c, w := newIPC(t)
 	s := ipcAddService(t, c.h, ServiceOptions{})
 
@@ -227,6 +231,7 @@ func TestHeadlessIPCCancellation(t *testing.T) {
 }
 
 func TestHeadlessIPCBindingRegistration(t *testing.T) {
+	skipWithoutMethodBindings(t)
 	h := newHarness(t)
 	s := &ipcService{}
 	RegisterBindingMethodID((*ipcService).Echo, 7)
