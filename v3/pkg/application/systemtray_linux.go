@@ -38,8 +38,8 @@ type linuxSystemTray struct {
 
 	quitChan  chan struct{}
 	conn      *dbus.Conn
-	props     *prop.Properties
-	menuProps *prop.Properties
+	props     *dbusProperties
+	menuProps *dbusProperties
 
 	menuVersion atomic.Uint32
 
@@ -365,12 +365,12 @@ func (s *linuxSystemTray) run() {
 		globalApplication.error("systray error: failed to request name: %w", err)
 		// it's not critical error: continue
 	}
-	props, err := prop.Export(conn, itemPath, s.createPropSpec())
+	props, err := exportProperties(conn, itemPath, s.createPropSpec())
 	if err != nil {
 		globalApplication.error("systray error: failed to export notifier item properties to bus: %w", err)
 		return
 	}
-	menuProps, err := prop.Export(conn, menuPath, s.createMenuPropSpec())
+	menuProps, err := exportProperties(conn, menuPath, s.createMenuPropSpec())
 	if err != nil {
 		globalApplication.error("systray error: failed to export notifier menu properties to bus: %w", err)
 		return
@@ -393,7 +393,7 @@ func (s *linuxSystemTray) run() {
 			notifier.IntrospectDataStatusNotifierItem,
 		},
 	}
-	err = conn.Export(introspect.NewIntrospectable(&node), itemPath, "org.freedesktop.DBus.Introspectable")
+	err = exportIntrospectable(conn, &node)
 	if err != nil {
 		globalApplication.error("systray error: failed to export node introspection: %w", err)
 		return
@@ -406,8 +406,7 @@ func (s *linuxSystemTray) run() {
 			menu.IntrospectDataDbusmenu,
 		},
 	}
-	err = conn.Export(introspect.NewIntrospectable(&menuNode), menuPath,
-		"org.freedesktop.DBus.Introspectable")
+	err = exportIntrospectable(conn, &menuNode)
 	if err != nil {
 		globalApplication.error("systray error: failed to export menu node introspection: %w", err)
 		return
