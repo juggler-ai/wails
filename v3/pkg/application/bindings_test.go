@@ -1,3 +1,5 @@
+//go:build !nobindings
+
 package application_test
 
 import (

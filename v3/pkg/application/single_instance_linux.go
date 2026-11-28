@@ -100,7 +100,13 @@ func (l *linuxLock) acquire(uniqueID string) error {
 			secondInstanceBuffer <- message
 		})
 
-		err = conn.Export(f, dbus.ObjectPath(l.dbusPath), l.dbusInterface)
+		// A method table, not conn.Export: Export walks the handler's
+		// methods with reflect.Type.Method, which keeps every exported
+		// method of every type the program reaches out of the linker's
+		// dead-code pass.
+		err = conn.ExportMethodTable(map[string]any{
+			"SendMessage": f.SendMessage,
+		}, dbus.ObjectPath(l.dbusPath), l.dbusInterface)
 	})
 	if err != nil {
 		return err
