@@ -250,8 +250,20 @@ func (m *windowsApp) destroy() {
 	// Closing the last window and destroying the main thread window both quit
 	// the application, so this is called again while it is running.
 	// ShouldQuit may show a dialog, which handles messages, so it can also be
-	// called again while it is still asking.
-	if m.quitting || m.askingToQuit || !m.askToQuit() {
+	// called again while it is still asking. A request made while
+	// ShouldQuitLater's decision is pending joins that one.
+	if m.quitting || m.askingToQuit {
+		return
+	}
+	if m.askToQuit() == quitNow {
+		m.quit()
+	}
+}
+
+// quit shuts the application down and ends its main loop, once destroy's
+// request to quit has been granted.
+func (m *windowsApp) quit() {
+	if m.quitting {
 		return
 	}
 	m.quitting = true
@@ -269,10 +281,14 @@ func (m *windowsApp) destroy() {
 	w32.PostQuitMessage(0)
 }
 
-func (m *windowsApp) askToQuit() bool {
+func (m *windowsApp) askToQuit() quitReply {
 	m.askingToQuit = true
 	defer func() { m.askingToQuit = false }()
-	return globalApplication.shouldQuit()
+	return globalApplication.askShouldQuit(func(quit bool) {
+		if quit {
+			InvokeAsync(m.quit)
+		}
+	})
 }
 
 func (m *windowsApp) init() {
