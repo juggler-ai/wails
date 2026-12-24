@@ -27,7 +27,8 @@ func TestProcessKeyBindingRunsOffTheCallersThread(t *testing.T) {
 	if !window.ProcessKeyBinding("f2") {
 		t.Fatal("the binding was not found")
 	}
-	app.KeyBinding.Add("ctrl+k", func(Window) {})
+	ranCtrlK := make(chan struct{})
+	app.KeyBinding.Add("ctrl+k", func(Window) { close(ranCtrlK) })
 	if !window.ProcessKeyBinding("Ctrl+K") {
 		t.Fatal("a binding added as ctrl+k was not found")
 	}
@@ -40,4 +41,7 @@ func TestProcessKeyBindingRunsOffTheCallersThread(t *testing.T) {
 	case <-time.After(5 * time.Second):
 		t.Fatal("the binding did not run")
 	}
+	// The goroutine running ctrl+k reads globalApplication, which the cleanup
+	// restores, so the test ends only once it has run.
+	<-ranCtrlK
 }
